@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamOS | Workspace</title>
+  <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body class="dashboard-page">
+
+  <div class="app-layout">
+
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">T</div>
+        <h2>TeamOS</h2>
+      </div>
+
+      <p class="sidebar-label">WORKSPACE</p>
+
+      <nav class="sidebar-nav">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#tasks" class="nav-link">My Tasks</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#ai-planner" class="nav-link">AI Planner</a>
+        <a href="#documents" class="nav-link">Documents</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <p>Personal Workspace</p>
+        <button id="logoutBtn">Log out</button>
+      </div>
+    </aside>
+
+    <main class="dashboard-content">
+
+      <section id="overview" class="welcome-section">
+        <div>
+          <p class="eyebrow">WORKSPACE OVERVIEW</p>
+          <h1>Welcome back, <span id="userName">User</span></h1>
+          <p class="welcome-description">Here's what's happening with your work today.</p>
+        </div>
+      </section>
+
+      <section class="dashboard-grid stats-grid">
+
+        <div class="dashboard-card stat-card">
+          <p>Total Projects</p>
+          <h2 id="totalProjects">0</h2>
+          <span>Projects in your workspace</span>
+        </div>
+
+        <div class="dashboard-card stat-card">
+          <p>Total Tasks</p>
+          <h2 id="totalTasks">0</h2>
+          <span>Tasks created</span>
+        </div>
+
+        <div class="dashboard-card stat-card">
+          <p>Completed Tasks</p>
+          <h2 id="completedTasks">0</h2>
+          <span>Tasks finished</span>
+        </div>
+
+        <div class="dashboard-card stat-card">
+          <p>Pending Tasks</p>
+          <h2 id="pendingTasks">0</h2>
+          <span>Tasks to work on</span>
+        </div>
+
+      </section>
+
+      <section id="tasks" class="tasks-section workspace-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">YOUR WORK</p>
+            <h2>My Tasks</h2>
+            <p>Organise your work and keep track of progress.</p>
+          </div>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input
+            type="text"
+            id="taskTitle"
+            placeholder="Task title"
+            maxlength="100"
+            required
+          >
+
+          <input
+            type="text"
+            id="taskDescription"
+            placeholder="Add a description"
+          >
+
+          <select id="taskProject">
+            <option value="">Select a project (optional)</option>
+          </select>
+
+          <button type="submit">Add Task</button>
+        </form>
+
+        
+<div class="task-toolbar">
+  <p id="taskMessage"></p>
+
+  <input
+    type="search"
+    id="taskSearch"
+    placeholder="Search tasks..."
+  >
+
+  <select id="taskStatusFilter">
+    <option value="all">All Statuses</option>
+    <option value="todo">To Do</option>
+    <option value="in-progress">In Progress</option>
+    <option value="completed">Completed</option>
+  </select>
+
+  <select id="taskFilter">
+    <option value="all">All Tasks</option>
+    <option value="unassigned">Unassigned Tasks</option>
+  </select>
+</div>
+
+
+        <div id="taskList"></div>
+      </section>
+
+      <section id="projects" class="tasks-section workspace-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PLAN AND ORGANISE</p>
+            <h2>My Projects</h2>
+            <p>Keep your team's work organised in one place.</p>
+            <span id="projectCount">0 Projects</span>
+          </div>
+        </div>
+
+        <form id="projectForm" class="task-form">
+          <input
+            type="text"
+            id="projectName"
+            placeholder="Project name"
+            maxlength="100"
+            required
+          >
+
+          <input
+            type="text"
+            id="projectDescription"
+            placeholder="Add a project description"
+          >
+
+          <button type="submit">Add Project</button>
+        </form>
+
+        <p id="projectMessage"></p>
+        <div id="projectList"></div>
+      </section>
+
+      <section id="documents" class="tasks-section workspace-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">WORKSPACE FILES</p>
+            <h2>Documents</h2>
+            <p>Document management will be added in a future update.</p>
+          </div>
+        </div>
+      </section>
+
+    
+      <section id="ai-planner" class="tasks-section workspace-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">AI POWERED PLANNING</p>
+            <h2>AI Task Breakdown</h2>
+            <p>Turn your project ideas into actionable development tasks.</p>
+          </div>
+        </div>
+
+        <form id="aiForm" class="task-form">
+          <select id="aiProjectSelect" required>
+            <option value="">Select an existing project</option>
+          </select>
+
+
+          <button type="submit" id="generateTasksBtn">Generate Tasks</button>
+        </form>
+
+        <p id="aiMessage"></p>
+
+        <div id="aiTaskList"></div>
+      </section>
+
+<section id="analytics" class="analytics-section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">WORKSPACE INSIGHTS</p>
+      <h2>Project Analytics</h2>
+      <p>Track task progress and project workload.</p>
+    </div>
+  </div>
+
+  <div class="analytics-grid">
+    <div class="analytics-card">
+      <h3>Task Status Distribution</h3>
+      <div class="chart-container">
+        <canvas id="taskStatusChart"></canvas>
+      </div>
+    </div>
+
+    <div class="analytics-card">
+      <h3>Tasks by Project</h3>
+      <div class="chart-container">
+        <canvas id="projectTaskChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="analytics-card progress-card">
+    <h3>Overall Completion Progress</h3>
+    <div class="progress-info">
+      <span id="completionPercentage">0% completed</span>
+      <span id="completionCount">0 of 0 tasks</span>
+    </div>
+    <div class="progress-track">
+      <div id="completionBar" class="progress-fill"></div>
+    </div>
+  </div>
+</section>
+
+
+
+      <footer class="dashboard-footer">
+        TeamOS · Your team's workspace
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>
