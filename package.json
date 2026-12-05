@@ -1,14 +1,23 @@
+
 {
   "name": "teamos",
   "version": "1.0.0",
-  "description": "",
+  "description": "An AI-powered team workspace for project management, task tracking, and intelligent planning.",
   "main": "server/server.js",
   "scripts": {
     "start": "node server/server.js",
     "dev": "nodemon server/server.js"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "team-management",
+    "project-management",
+    "task-management",
+    "ai",
+    "nodejs",
+    "express",
+    "mongodb"
+  ],
+  "author": "Adarsh Sharma",
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {

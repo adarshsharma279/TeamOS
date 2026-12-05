@@ -503,6 +503,7 @@ async function loadProjects() {
     renderProjects(allProjects);
     updateTaskFilterOptions(allProjects);
     updateProjectOptions(allProjects);
+    renderDocuments();
     updateDashboardStats();
   } catch (error) {
     projectMessage.textContent = error.message;
@@ -794,3 +795,125 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
 
 loadTasks();
 loadProjects();
+
+
+const documentForm = document.getElementById("documentForm");
+const documentTitle = document.getElementById("documentTitle");
+const documentProject = document.getElementById("documentProject");
+const documentContent = document.getElementById("documentContent");
+const documentMessage = document.getElementById("documentMessage");
+const documentList = document.getElementById("documentList");
+
+const documentStorageKey = `teamOSDocuments_${user._id || user.id || user.email}`;
+let documents = JSON.parse(localStorage.getItem(documentStorageKey) || "[]");
+let editingDocumentId = null;
+
+function saveDocuments() {
+  localStorage.setItem(documentStorageKey, JSON.stringify(documents));
+}
+
+function renderDocuments() {
+  documentProject.innerHTML = '<option value="">General document</option>';
+
+  allProjects.forEach((project) => {
+    const option = document.createElement("option");
+    option.value = project._id;
+    option.textContent = project.name;
+    documentProject.appendChild(option);
+  });
+
+  documentList.innerHTML = "";
+
+  if (documents.length === 0) {
+    documentList.innerHTML = "<p>No documents yet. Create your first document above.</p>";
+    return;
+  }
+
+  documents.forEach((doc) => {
+    const card = document.createElement("div");
+    card.className = "task-item";
+
+    const details = document.createElement("div");
+
+    const title = document.createElement("h3");
+    title.textContent = doc.title;
+
+    const project = document.createElement("p");
+    const linkedProject = allProjects.find(
+      (item) => item._id === doc.projectId
+    );
+    project.textContent = linkedProject
+      ? linkedProject.name
+      : "General document";
+
+    const content = document.createElement("p");
+    content.textContent = doc.content;
+    content.style.whiteSpace = "pre-wrap";
+
+    details.append(title, project, content);
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "Edit";
+
+    editButton.addEventListener("click", () => {
+      documentTitle.value = doc.title;
+      documentProject.value = doc.projectId || "";
+      documentContent.value = doc.content;
+      editingDocumentId = doc.id;
+      document.getElementById("saveDocumentBtn").textContent = "Update Document";
+      documentForm.scrollIntoView({ behavior: "smooth" });
+    });
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+
+    deleteButton.addEventListener("click", () => {
+      documents = documents.filter((item) => item.id !== doc.id);
+      saveDocuments();
+      renderDocuments();
+      documentMessage.textContent = "Document deleted.";
+    });
+
+    card.append(details, editButton, deleteButton);
+    documentList.appendChild(card);
+  });
+}
+
+documentForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const title = documentTitle.value.trim();
+  const content = documentContent.value.trim();
+  const projectId = documentProject.value;
+
+  if (!title || !content) return;
+
+  if (editingDocumentId) {
+    documents = documents.map((doc) =>
+      doc.id === editingDocumentId
+        ? { ...doc, title, content, projectId }
+        : doc
+    );
+
+    documentMessage.textContent = "Document updated.";
+  } else {
+    documents.push({
+      id: Date.now().toString(),
+      title,
+      content,
+      projectId,
+      createdAt: new Date().toISOString()
+    });
+
+    documentMessage.textContent = "Document saved.";
+  }
+
+  saveDocuments();
+  documentForm.reset();
+  editingDocumentId = null;
+  document.getElementById("saveDocumentBtn").textContent = "Save Document";
+  renderDocuments();
+});
+
+renderDocuments();
+
