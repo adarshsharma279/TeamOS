@@ -13,10 +13,8 @@
 
     <aside class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-icon">T</div>
-        <h2>TeamOS</h2>
+        <img src="assets/teamos-logo.png" alt="TeamOS" class="sidebar-logo">
       </div>
-
       <p class="sidebar-label">WORKSPACE</p>
 
       <nav class="sidebar-nav">
@@ -37,7 +35,6 @@
 
       <section id="overview" class="welcome-section">
         <div>
-          <p class="eyebrow">WORKSPACE OVERVIEW</p>
           <h1>Welcome back, <span id="userName">User</span></h1>
           <p class="welcome-description">Here's what's happening with your work today.</p>
         </div>
@@ -74,7 +71,6 @@
       <section id="tasks" class="tasks-section workspace-section">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">YOUR WORK</p>
             <h2>My Tasks</h2>
             <p>Organise your work and keep track of progress.</p>
           </div>
@@ -132,7 +128,6 @@
       <section id="projects" class="tasks-section workspace-section">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">PLAN AND ORGANISE</p>
             <h2>My Projects</h2>
             <p>Keep your team's work organised in one place.</p>
             <span id="projectCount">0 Projects</span>
@@ -161,21 +156,47 @@
         <div id="projectList"></div>
       </section>
 
-      <section id="documents" class="tasks-section workspace-section">
-        <div class="section-heading">
-          <div>
-            <p class="eyebrow">WORKSPACE FILES</p>
-            <h2>Documents</h2>
-            <p>Document management will be added in a future update.</p>
-          </div>
-        </div>
-      </section>
+     
+<section id="documents" class="tasks-section workspace-section">
+  <div class="section-heading">
+    <div>
+      <h2>Documents</h2>
+      <p>Create and manage notes, project documentation, and ideas.</p>
+    </div>
+  </div>
+
+  <form id="documentForm" class="task-form">
+    <input
+      type="text"
+      id="documentTitle"
+      placeholder="Document title"
+      required
+    >
+
+    <select id="documentProject">
+      <option value="">General document</option>
+    </select>
+
+    <textarea
+      id="documentContent"
+      placeholder="Write your document here..."
+      rows="6"
+      required
+    ></textarea>
+
+    <button type="submit" id="saveDocumentBtn">Save Document</button>
+  </form>
+
+  <p id="documentMessage"></p>
+
+  <div id="documentList"></div>
+</section>
+
 
     
       <section id="ai-planner" class="tasks-section workspace-section">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">AI POWERED PLANNING</p>
             <h2>AI Task Breakdown</h2>
             <p>Turn your project ideas into actionable development tasks.</p>
           </div>
@@ -198,7 +219,6 @@
 <section id="analytics" class="analytics-section">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">WORKSPACE INSIGHTS</p>
       <h2>Project Analytics</h2>
       <p>Track task progress and project workload.</p>
     </div>
